@@ -86,15 +86,24 @@ as skipped, so they get fixed rather than silently staying unfindable.
 
 ## Install
 
-This directory *is* the skill — Claude Code loads a skill from any directory
-containing a `SKILL.md`. Put it under `.claude/skills/snippets/` in a single
-project, or keep it in its own repository and symlink it in for every project:
+`./install.py` links the skill into a Claude Code extension layout through
+the installer engine vendored at [`vendor/extension-installer/`](./vendor/extension-installer/).
+Per project:
 
 ```sh
-ln -s /path/to/cc-skill-snippets ~/.claude/skills/snippets
+./install.py
 ```
 
-The symlink name (`snippets`) must match the skill `name:` in `SKILL.md`'s
+Into the Claude home (`~/.claude` by default):
+
+```sh
+./install.py --global
+```
+
+`./install.py --check` verifies the installed state without changing it;
+`./install.py --uninstall` removes the links the installer manages.
+
+The installed name (`snippets`) must match the skill `name:` in `SKILL.md`'s
 frontmatter, since `allowed-tools` references the script by that installed path.
 
 ## Requirements
